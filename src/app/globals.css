@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #D1E823;
+  --color-brand-bg: #10191C;
+  --color-brand-dark: #182328;
+  --color-brand-card: #24343A;
+  --color-brand-text-muted: #C8D2D5;
+  --font-display: 'Outfit', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  --background: #10191C;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Sports Dashboard Aesthetics */
+
+/* Stadium Glow Background */
+.stadium-bg {
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(209, 232, 35, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 0% 100%, rgba(24, 35, 40, 0.8) 0%, transparent 50%),
+    #10191C;
+  position: relative;
+}
+
+.stadium-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(24, 35, 40, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  background: rgba(24, 35, 40, 0.85);
+  border-color: rgba(209, 232, 35, 0.3);
+  box-shadow: 0 0 25px rgba(209, 232, 35, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Neon Lime Glow Button / Elements */
+.neon-glow {
+  box-shadow: 0 0 15px rgba(209, 232, 35, 0.35);
+  transition: all 0.2s ease;
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 25px rgba(209, 232, 35, 0.6);
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 10px rgba(209, 232, 35, 0.5);
+}
+
+/* Custom Scrollbar for Bracket and Lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 25, 28, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(209, 232, 35, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D1E823;
+}
+
+/* Grid layout for Bracket connections */
+.bracket-connector {
+  position: relative;
+}
+
+/* Confetti overlay positioning */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
