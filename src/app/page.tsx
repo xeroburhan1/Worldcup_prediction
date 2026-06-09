@@ -16,19 +16,19 @@ import { motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 
 function PredictionAppContent() {
-  const { 
-    step, 
-    setStep, 
-    loadShareCode, 
-    knockoutMatches, 
-    isReadOnly 
+  const {
+    step,
+    setStep,
+    loadShareCode,
+    knockoutMatches,
+    isReadOnly
   } = usePredictionStore();
 
   const searchParams = useSearchParams();
   const [showAchievements, setShowAchievements] = useState(false);
   const [showTrophyReveal, setShowTrophyReveal] = useState(false);
   const [champName, setChampName] = useState("");
-  
+
   const posterRef = useRef<HTMLDivElement>(null);
 
   // Check URL share code on mount
@@ -91,16 +91,16 @@ function PredictionAppContent() {
       </main>
 
       {/* Achievements Slideout Panel */}
-      <Achievements 
-        isOpen={showAchievements} 
-        onClose={() => setShowAchievements(false)} 
+      <Achievements
+        isOpen={showAchievements}
+        onClose={() => setShowAchievements(false)}
       />
 
       {/* Trophy Reveal Animation Overlay */}
       {showTrophyReveal && (
-        <TrophyReveal 
-          championName={champName} 
-          onClose={() => setShowTrophyReveal(false)} 
+        <TrophyReveal
+          championName={champName}
+          onClose={() => setShowTrophyReveal(false)}
         />
       )}
 
@@ -113,29 +113,29 @@ function PredictionAppContent() {
       <footer className="w-full border-t border-white/5 py-6 bg-brand-dark/30 z-10">
         <div className="mx-auto max-w-7xl px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left text-xs text-white/30 font-bold uppercase tracking-wider">
           <div className="flex items-center gap-2">
-            <img 
-              src="/dextrodevs.png" 
-              alt="Dextro Devs Logo" 
+            <img
+              src="/dextrodevs.png"
+              alt="Dextro Devs Logo"
               className="h-4 w-auto object-contain"
             />
-            <span className="font-display font-black text-white lowercase">dextro devs</span>
+            <span className="font-display font-black text-white lowercase"></span>
           </div>
-            
-            <p>
-              © 2026 FIFA World Cup Prediction. Not affiliated with FIFA. 
-            </p>
 
-            <a 
-              href="https://www.dextrodevs.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors lowercase"
-            >
-              www.dextrodevs.com
-            </a>
-          </div>
-        </footer>
-      </div>
+          <p>
+            Made wit ❤️ by Dextrodevs
+          </p>
+
+          <a
+            href="https://www.dextrodevs.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary transition-colors lowercase"
+          >
+            www.dextrodevs.com
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }
 
@@ -228,7 +228,7 @@ function HeroLanding({ onStart }: HeroProps) {
       </div>
 
       {/* CTA Button */}
-      <motion.div 
+      <motion.div
         className="mt-10 relative z-10"
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.98 }}
